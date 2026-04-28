@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Étoile Dorée | Французский ресторан</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">L'Étoile Dorée</div>
+        <ul class="nav-links">
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#menu">Меню</a></li>
+            <li><a href="#reservation">Бронь</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Искусство французской кухни</h1>
+            <p>Откройте для себя магия Парижа в каждом блюде</p>
+            <a href="#menu" class="btn">Посмотреть меню</a>
+        </div>
+    </header>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2>Наши Шедевры</h2>
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="1.png" alt="Утиное магре">
+                    </div>
+                    <div class="menu-text">
+                        <h3>Утиное магре</h3>
+                        <p>Нежная утиная грудка с инжиром и соусом из портвейна.</p>
+                        <span class="price">1,200₽</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="2.png" alt="Луковый суп">
+                    </div>
+                    <div class="menu-text">
+                        <h3>Луковый суп Гурмэ</h3>
+                        <p>Классический рецепт с гренками и сыром Грюйер.</p>
+                        <span class="price">650₽</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="3.png" alt="Профитроли">
+                    </div>
+                    <div class="menu-text">
+                        <h3>Профитроли с кремом</h3>
+                        <p>Легкое заварное тесто с ванильным кремом и шоколадом.</p>
+                        <span class="price">480₽</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="reservation" class="res-section">
+        <div class="res-container">
+            <h2>Зарезервировать столик</h2>
+            <form id="reservation-form">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <input type="tel" name="phone" placeholder="Телефон" required>
+                <input type="date" name="date" required>
+                <button type="submit" class="btn">Забронировать</button>
+            </form>
+            <div id="form-message" style="margin-top: 20px; display: none;"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 L'Étoile Dorée. Все права защищены. <br> ул. Елисейские Поля, 42</p>
+    </footer>
+</footer>
+
+    <script>
+        const form = document.getElementById('reservation-form');
+        const message = document.getElementById('form-message');
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzGCc1PduPiHlgQX1iHDrL5JfI2EVJcaM-ryf2Xs6B2ypV4UO8fORezqkompzmFCvH01Q/exec';
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            message.style.display = 'block';
+            message.innerText = 'Отправляем вашу бронь...';
+            message.style.color = '#b8944d';
+
+            const formData = new FormData(form);
+            const queryString = new URLSearchParams(formData).toString();
+
+            fetch(WEB_APP_URL + '?' + queryString, {
+                method: 'GET'
+            })
+            .then(response => {
+                message.innerText = 'Столик забронирован! Мы вам перезвоним.';
+                message.style.color = 'green';
+                form.reset();
+            })
+            .catch(error => {
+                message.innerText = 'Ошибка отправки. Попробуйте позже.';
+                message.style.color = 'red';
+            });
+        });
+    </script> </body>
+</html>
+</body>
+</html>
